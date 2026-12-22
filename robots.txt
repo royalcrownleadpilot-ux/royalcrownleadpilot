@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://royalcrownleadpilot.netlify.app/sitemap.xml

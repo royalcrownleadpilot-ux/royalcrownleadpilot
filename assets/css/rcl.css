@@ -1,0 +1,495 @@
+/* =====================================================================
+   Royalcrown LeadPilot — overlay
+   ---------------------------------------------------------------------
+   Loaded after every v27 stylesheet, which is why none of them had to be
+   touched: each one is still byte-for-byte the file from v27. Everything
+   here is a deliberate change asked for after that build.
+   ===================================================================== */
+
+/* ---------------------------------------------------- 1. hero headline
+   The old cap was clamp(2.2rem, 4.1vw, 4rem), which landed at 52px on a
+   1440 screen: too quiet for the first thing anyone sees. */
+.x-hero--founder .x-h1,
+.x-hero--founder .x-h1.x-h1--v25,
+.x-hero--founder .x-h1.x-h1--v26 {
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+
+/* The emphasis gradient used to fade out to #9AA3B5, a light grey, so the
+   second half of the phrase almost vanished on a white page. Brand purple
+   through to brand green instead: every letter stays readable. */
+.x-hero--founder .x-h1 em,
+.x-h1 em, .x-h2 em, .x-h1--page em {
+  background: none !important;
+  background-image: linear-gradient(100deg, #4B2FE0 0%, #7C5CFF 42%, #5BAE7B 100%) !important;
+  background-size: 200% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+/* Where a gradient cannot paint, fall back to solid purple rather than
+   invisible text. */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .x-h1 em, .x-h2 em, .x-h1--page em {
+    background: none !important; color: #4B2FE0 !important; -webkit-text-fill-color: #4B2FE0 !important;
+  }
+}
+
+.x-hero__lead, .x-hero__type { font-size: clamp(1.02rem, 1.25vw, 1.16rem); line-height: 1.62; }
+.x-h1--page { font-size: clamp(2.2rem, 4.6vw, 3.7rem); }
+.x-h2 { font-size: clamp(1.8rem, 3.1vw, 2.65rem); line-height: 1.1; }
+
+/* ------------------------------------------------- 2. the hero portrait
+   It was a 326px circle inside a 480px frame: the face read as a thumbnail
+   and the mask cut the shoulders. Bigger frame, less inset, so the photo
+   is the thing you see. */
+.x-hero__profile { max-width: 560px; }
+.x-hero__profile .profile__photo {
+  inset: 9%;
+  border-width: 8px;
+  box-shadow: 0 36px 72px rgba(27, 20, 80, .22);
+}
+.x-hero__profile .profile__photo img { object-position: 50% 16%; }
+
+@media (max-width: 1180px) { .x-hero__profile { max-width: 480px; } }
+@media (max-width: 980px)  { .x-hero__profile { max-width: 430px; margin-top: 18px; } }
+@media (max-width: 560px)  {
+  .x-hero__profile { max-width: min(360px, 84vw); }
+  .x-hero__profile .profile__photo { inset: 11%; border-width: 6px; }
+}
+
+/* ----------------------------------------------------- 3. the proof row */
+.x-hero__proof { flex-wrap: wrap; row-gap: 14px; }
+@media (max-width: 760px) {
+  .x-hero__proof .x-proof__sep { display: none; }
+  .x-hero__proof { gap: 14px 22px; }
+  .x-hero__proof .x-proof { flex: 1 1 100%; }
+}
+
+/* --------------------------------------------- 4. responsive hardening
+   Nothing here changes a desktop layout. It stops long words, wide tables,
+   code strings and embeds from pushing a phone sideways. */
+html, body { overflow-x: clip; }
+img, svg, video, iframe, blockquote.tiktok-embed { max-width: 100%; }
+.wrap > * { min-width: 0; }
+.x-split, .x-head, .res-list, .tool-grid, .x-certs, .lab__grid { min-width: 0; }
+h1, h2, h3, p, li, dd, summary { overflow-wrap: anywhere; }
+code, .x-cert2 dd code { overflow-wrap: anywhere; word-break: break-all; }
+table { display: block; overflow-x: auto; max-width: 100%; }
+
+@media (max-width: 1024px) {
+  .res-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .res-list { grid-template-columns: 1fr; }
+  .x-certs--big { grid-template-columns: 1fr; }
+  .x-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .x-checks--2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .x-nums { grid-template-columns: 1fr; }
+  .tool__big { font-size: clamp(1.9rem, 10vw, 2.6rem); }
+  .tool__rows > div { grid-template-columns: 1fr; gap: 2px; }
+  .tool__rows > div b { justify-self: start; }
+  /* radio and checkbox pills wrap instead of overflowing */
+  .seg { flex-wrap: wrap; }
+  .est-send__row { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .x-hero__cta { display: grid; }
+  .x-hero__cta .btn { width: 100%; justify-content: center; }
+  .x-final__cta { display: grid; gap: 10px; }
+  .x-final__cta .btn { width: 100%; justify-content: center; }
+}
+
+/* The scrolling tools ribbon is now the only tools list, so give it room. */
+.x-mq-wrap { padding-block: 6px; }
+.x-mq__track li { flex: none; }
+
+/* ------------------------------------------------------- 5. the blog */
+.rcl-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1024px) { .rcl-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px)  { .rcl-posts { grid-template-columns: 1fr; } }
+
+.rcl-post {
+  display: flex; flex-direction: column; gap: 10px; padding: 24px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--bg-2); text-decoration: none; color: inherit;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.rcl-post:hover { transform: translateY(-4px); border-color: var(--violet); box-shadow: 0 18px 40px rgba(27, 20, 80, .10); }
+.rcl-post__tag {
+  align-self: start; font-size: .74rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--violet);
+  background: rgba(124, 92, 255, .10); border-radius: 99px; padding: 5px 11px;
+}
+.rcl-post h3 { font-size: 1.08rem; line-height: 1.32; margin: 0; }
+.rcl-post p { font-size: .94rem; line-height: 1.6; color: var(--muted); margin: 0; }
+.rcl-post__meta { margin-top: auto; font-size: .84rem; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+
+/* article body */
+.rcl-article { max-width: 760px; margin-inline: auto; }
+.rcl-article h2 { font-size: clamp(1.45rem, 2.6vw, 1.95rem); line-height: 1.18; margin: 38px 0 12px; }
+.rcl-article h3 { font-size: clamp(1.12rem, 1.9vw, 1.35rem); margin: 28px 0 8px; }
+.rcl-article p, .rcl-article li { font-size: 1.04rem; line-height: 1.72; }
+.rcl-article ul, .rcl-article ol { margin: 14px 0 14px 1.15em; display: grid; gap: 8px; }
+.rcl-article > p:first-of-type { font-size: 1.14rem; line-height: 1.66; }
+.rcl-article blockquote {
+  margin: 26px 0; padding: 18px 22px; border-left: 4px solid var(--violet);
+  background: var(--bg-2); border-radius: 0 12px 12px 0; font-size: 1.04rem;
+}
+.rcl-toc {
+  margin: 26px 0 34px; padding: 20px 24px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--bg-2);
+}
+.rcl-toc b { display: block; margin-bottom: 10px; font-size: .88rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.rcl-toc ol { margin: 0 0 0 1.1em; display: grid; gap: 6px; }
+.rcl-toc a { color: var(--text); }
+
+/* ------------------------------------------------ 6. the booking picker */
+.rcl-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-top: 12px; }
+.rcl-slot {
+  border: 1px solid var(--line); background: var(--bg); border-radius: 12px;
+  padding: 11px 8px; font: inherit; font-weight: 600; font-size: .92rem;
+  cursor: pointer; color: var(--text); transition: border-color .18s ease, background .18s ease;
+}
+.rcl-slot b { display: block; }
+.rcl-slot span { display: block; font-weight: 500; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+.rcl-slot[aria-pressed="true"] span { color: var(--violet); }
+.rcl-slot:hover { border-color: var(--violet); }
+.rcl-slot[aria-pressed="true"] { border-color: var(--violet); background: rgba(124, 92, 255, .12); }
+.rcl-slot[disabled] { opacity: .38; cursor: not-allowed; }
+
+/* ---------------------------------------------------- 7. small repairs */
+/* the chat avatar initials */
+.chat__avatar { letter-spacing: -.02em; }
+
+/* ---- Insights pages: the hero and the article should not be 200px apart ---- */
+body[data-page="insights"] .x-phero--simple,
+body[data-page="insights-post"] .x-phero--simple { padding-bottom: 36px; }
+body[data-page="insights"] .x-phero--simple + .x-sec,
+body[data-page="insights-post"] .x-phero--simple + .x-sec { padding-top: 56px; }
+body[data-page="insights-post"] .x-hero__proof { margin-top: 26px; }
+body[data-page="insights-post"] .x-proof__ic img { border-radius: 50%; object-fit: cover; }
+.rcl-toc ol { margin: 0; padding-left: 1.25em; }
+
+/* ---- Booking form: these fields are text, so the label sits above them ---- */
+[data-booking] .calc__in { display: grid; gap: 6px; align-items: start; }
+[data-booking] .calc__in > span { font-size: .9rem; font-weight: 600; color: var(--muted); }
+[data-booking] .calc__in input,
+[data-booking] .calc__in select,
+[data-booking] .calc__in textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--bg); color: var(--text); font: inherit;
+}
+[data-booking] .calc__in textarea { resize: vertical; min-height: 88px; }
+[data-booking] .calc__inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+[data-booking] > .tool__fields > .calc__in { margin-top: 14px; }
+[data-booking] .fx-field > b { display: block; margin-bottom: 2px; }
+@media (max-width: 720px) { [data-booking] .calc__inputs { grid-template-columns: 1fr; } }
+
+/* ---- Small screens: the header CTA duplicates the one in the menu and no
+       longer fits beside the language pill and the burger, so it steps out ---- */
+@media (max-width: 900px) {
+  /* v12.css sets .btn{display:inline-flex!important}, so this has to answer in kind */
+  .header__cta > .btn,
+  .header__cta > a.btn-lime { display: none !important; }
+  .header__cta { gap: 8px; }
+}
+/* the hero proof row must wrap rather than clip its second line */
+.x-proof small { white-space: normal; overflow: visible; text-overflow: clip; }
+.x-proof { min-width: 0; }
+.x-proof > span:last-child { min-width: 0; }
+
+
+/* ============================================================================
+   Round 4 fixes. Everything below answers something seen on a real screen,
+   not a guess: a sticky card sliding over the section under it, a photo
+   cropped at the chin, a status pill hanging off the right edge.
+   ========================================================================= */
+
+/* ---- 1. the calculators ----------------------------------------------------
+   .tool-grid drops to one column at 900px but .tool__result stayed sticky
+   until 560px, so between those widths the dark result card slid down over
+   the "email me this estimate" form and the buttons under it. The card may
+   only stick while there is a second column to stick beside. */
+@media (max-width: 900px) {
+  .tool__result { position: static !important; top: auto !important; }
+}
+
+/* ---- 2. the founder photo --------------------------------------------------
+   The frame was a fixed 4/5 box with object-fit: cover, so the portrait lost
+   its lower half. The box now matches the photo, and nothing is cut. */
+.x-founder2__photo { aspect-ratio: 1097 / 1434; }
+.x-founder2__photo img { object-position: 50% 12%; }
+.x-hero__profile .profile__photo img { object-position: 50% 6%; }
+
+/* ---- 3. the interactive lab ------------------------------------------------
+   The status pill sat beside a long step title and pushed past the screen. */
+.lab__st { max-width: 100%; white-space: normal; }
+@media (max-width: 560px) {
+  .lab__head, .lab__bar { flex-wrap: wrap; row-gap: 8px; }
+  .lab__st { font-size: .74rem; }
+}
+
+/* ---- 4. case-study images --------------------------------------------------
+   The figure was running a few pixels wide of the page on tablets. */
+.x-shot img, .x-case img, .art-body img, figure img { max-width: 100%; height: auto; }
+.x-shot, .x-case__media { max-width: 100%; overflow: hidden; }
+
+/* ---- 5. the TikTok panel ---------------------------------------------------
+   The embed is 780px of fixed-width TikTok markup in a flexible column.
+   Centre it, let it shrink, and show the profile card while it loads so the
+   section is never an empty grey rectangle. */
+.tt__embed { display: grid; justify-items: center; align-content: center; min-height: 320px; }
+.tt__embed .tiktok-profile-embed { width: 100%; max-width: 780px; }
+.tt__embed .tiktok-embed { margin: 0 auto !important; width: 100% !important; }
+.tt__embed iframe { max-width: 100% !important; border-radius: 14px; }
+.tt__embed.is-waiting .tiktok-profile-embed { position: absolute; left: -9999px; }
+.tt__embed.is-waiting, .tt__embed.is-fallback { min-height: 0; }
+.tt__embed .tt__fallback { width: 100%; margin-top: 0; }
+@media (max-width: 900px) { .tt__embed { min-height: 0; } }
+
+/* ---- 6. one more guard on narrow phones ----------------------------------- */
+@media (max-width: 420px) {
+  .orbit__chip { font-size: .72rem; padding: 6px 10px; }
+  .x-nums { grid-template-columns: 1fr; }
+}
+
+/* ---- 7. the article's problem and offer panels --------------------------- */
+.art-why--cost { border-left: 3px solid var(--violet); }
+.art-why--cost p { margin: 6px 0 0; }
+.art-why p { margin: 8px 0 0; }
+.art-why ul { margin: 10px 0 0; }
+.art-why__note { font-size: .92rem; color: var(--muted); }
+
+/* ---- 8. the orbiting skill chips ------------------------------------------
+   .orbit__item sits at 50cqw from the centre and the chip is centred on that
+   point, so half of every chip hung outside the circle's box and got clipped
+   at the page edge. Pulling the radius in by roughly half a chip keeps the
+   whole chip on screen at every width. */
+.orbit__item { transform: rotate(var(--a)) translateX(calc(50cqw - 56px)) rotate(calc(-1 * var(--a))); }
+@media (max-width: 1100px) {
+  .orbit__item { transform: rotate(var(--a)) translateX(calc(48cqw - 50px)) rotate(calc(-1 * var(--a))); }
+}
+@media (max-width: 760px) {
+  .orbit__item { transform: rotate(var(--a)) translateX(calc(46cqw - 40px)) rotate(calc(-1 * var(--a))); }
+  .orbit__chip { max-width: 44cqw; white-space: normal; text-align: left; line-height: 1.15; }
+}
+
+/* ---- 9. the lab status pill ----------------------------------------------
+   It sat on one line beside a long step title and ran past the card. */
+.lab__st { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .lab__st { display: block; width: 100%; margin-top: 6px; }
+}
+
+/* ---- 10. case-study figures ----------------------------------------------- */
+.x-browser, .x-browser__view, .x-browser__view img { max-width: 100%; }
+.x-browser__view { overflow: hidden; }
+
+/* ---- 11. the placeholder review card ---------------------------------------
+   Shown only while the Website Reviews tab is empty. The moment a real review
+   is added to the sheet, main.js replaces the whole stack and this disappears. */
+.tcard--empty { opacity: .92; }
+.tcard--empty blockquote { font-style: normal; }
+.tcard--empty .tcard__who b { font-weight: 700; }
+
+/* ---- 12. the demo spreadsheet on a phone ----------------------------------
+   Four columns inside 290px truncated every cell to "RCL-..." and "Sour...".
+   A real spreadsheet scrolls sideways, so this one does too: the frame keeps
+   its own scrollbar, the page itself still does not move, and every value is
+   readable. */
+@media (max-width: 620px) {
+  .lab__sheet { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .lab__sheet > .lab__row,
+  .lab__sheet > [data-rows] { min-width: 560px; }
+  /* the status column holds a pill, so it needs more than a quarter of the row */
+  .lab__row, .lab__row--crm { grid-template-columns: .75fr 1fr .9fr 1.25fr; }
+  .lab__st { white-space: nowrap; }
+  .lab__sheetbar { position: sticky; left: 0; }
+  .lab__row span { white-space: nowrap; }
+  .lab__sheet::-webkit-scrollbar { height: 6px; }
+  .lab__sheet::-webkit-scrollbar-thumb { background: #C8CCD2; border-radius: 3px; }
+}
+@media (max-width: 380px) {
+  .lab__sheet { font-size: .78rem; }
+  .lab__row span { padding: 8px; }
+}
+
+/* ---- 13. the TikTok feed ---------------------------------------------------
+   TikTok's creator iframe is a tall scrollable feed, so it needs real height
+   rather than the square the old profile card wanted. */
+.tt__embed { min-height: 0; position: relative; }
+.tt__frame { width: 100%; max-width: 780px; height: 740px; border: 0; border-radius: 16px;
+  background: var(--card, #fff); display: block; margin: 0 auto;
+  box-shadow: 0 18px 50px rgba(18, 16, 48, .10); }
+.tt__embed.is-fallback .tt__frame { display: none; }
+@media (max-width: 900px) { .tt__frame { height: 640px; } }
+@media (max-width: 560px) { .tt__frame { height: 560px; border-radius: 14px; } }
+
+/* ---- 14. the Google Business panel ----------------------------------------
+   Hidden until a link is in the sheet, so it never shows an empty promise. */
+.rcl-gbp { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
+  margin-top: 26px; padding: 20px 22px; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--card); }
+.rcl-gbp[hidden] { display: none; }
+.rcl-gbp__ic svg { width: 38px; height: 38px; display: block; }
+.rcl-gbp__txt b { display: block; font-weight: 800; }
+.rcl-gbp__txt p { margin: 4px 0 0; color: var(--muted); font-size: .94rem; }
+.rcl-gbp__cta { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .rcl-gbp { grid-template-columns: auto 1fr; row-gap: 14px; }
+  .rcl-gbp__cta { grid-column: 1 / -1; }
+  .rcl-gbp__cta .btn { flex: 1 1 180px; justify-content: center; }
+}
+
+/* ---- 15. the footer -------------------------------------------------------
+   Six equal columns squeezed the brand block into a strip and left the contact
+   details looking like an afterthought. The brand block is now twice as wide
+   and carries the phone number, the email and the reply time, with the four
+   link columns beside it. */
+.x-footer__grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr 1fr;
+  gap: 38px 30px;
+  align-items: start;
+}
+.x-footer__blurb { margin: 16px 0 18px; max-width: 34ch; }
+.x-footer__contact { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 9px; }
+.x-footer__contact li { display: flex; align-items: center; gap: 8px; font-size: .94rem; }
+.x-footer__contact li svg { width: 16px; height: 16px; flex: none; opacity: .8; }
+.x-footer__contact a { font-weight: 600; }
+.x-footer__contact small { color: var(--muted); font-size: .8rem; }
+.x-footer__dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; flex: none;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, .22); }
+.x-footer__plat a { display: flex; align-items: center; gap: 9px; }
+.x-plat__ic {
+  width: 24px; height: 24px; border-radius: 7px; flex: none;
+  display: grid; place-items: center;
+  background: var(--pc); color: #fff;
+  font: 800 .62rem/1 var(--body); letter-spacing: .02em;
+}
+@media (max-width: 1180px) {
+  .x-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+  .x-footer__brand { grid-column: 1 / -1; }
+  .x-footer__grid > .x-footer__brand { display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0 34px; align-items: start; }
+  .x-footer__brand .footer__badge, .x-footer__brand .x-footer__blurb { grid-column: 1; }
+  .x-footer__brand .x-footer__contact { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
+@media (max-width: 760px) {
+  .x-footer__grid { grid-template-columns: 1fr 1fr; gap: 30px 24px; }
+  .x-footer__grid > .x-footer__brand { grid-template-columns: 1fr; }
+  .x-footer__brand .x-footer__contact { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 460px) { .x-footer__grid { grid-template-columns: 1fr; } }
+
+/* ---- 16. the newsletter block ---------------------------------------------
+   On a phone the input and the button shared one row, so the field was about
+   nine characters wide and nobody could read the address they had typed. */
+.x-news__sub { margin: 10px 0 0; color: var(--muted); max-width: 46ch; }
+.x-news__label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 7px; }
+.x-news .consent-line { display: flex; gap: 9px; align-items: flex-start;
+  margin-top: 12px; font-size: .85rem; line-height: 1.45; color: var(--muted); }
+.x-news .consent-line input { margin-top: 3px; flex: none; }
+.x-news__row .input { font-size: 1rem; }
+@media (max-width: 720px) {
+  .x-news__row { display: grid !important; grid-template-columns: 1fr; gap: 10px; }
+  .x-news__row .input { width: 100%; min-width: 0; }
+  .x-news__row .btn { width: 100%; justify-content: center; }
+}
+
+/* ---- 17. the budget panel on /pricing/ ------------------------------------ */
+.rcl-budget { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center;
+  padding: 24px 26px; border-radius: 20px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(124, 92, 255, .07), rgba(124, 92, 255, .02)); }
+.rcl-budget b { font-size: 1.12rem; }
+.rcl-budget p { margin: 8px 0 0; color: var(--muted); max-width: 62ch; }
+@media (max-width: 760px) {
+  .rcl-budget { grid-template-columns: 1fr; }
+  .rcl-budget .btn { width: 100%; justify-content: center; }
+}
+
+/* ---- 18. the orbiting skill chips over the portrait ------------------------
+   Pulling the orbit in to stop the chips clipping at the page edge had pushed
+   all eight onto his face, by up to 75px. Padding the container made it worse,
+   because container-type: inline-size measures the content box, so the padding
+   shrank the very radius it was meant to protect.
+
+   The geometry that works, with R the orbit radius and P the photo radius:
+   R + half a chip must stay inside the box, and R minus half a chip must clear
+   the photo. A smaller photo is what makes both fit. */
+.profile__photo { inset: 27.5%; }
+.profile__photo img { object-position: 50% 16%; }
+.orbit__item { transform: rotate(var(--a)) translateX(calc(50cqw - 58px)) rotate(calc(-1 * var(--a))); }
+.orbit__chip { font-size: .71rem; padding: 7px 11px 7px 7px; max-width: 108px; }
+.orbit__chip i { width: 20px; height: 20px; }
+@media (max-width: 1100px) {
+  .orbit__item { transform: rotate(var(--a)) translateX(calc(50cqw - 54px)) rotate(calc(-1 * var(--a))); }
+  .orbit__chip { max-width: 100px; }
+}
+@media (max-width: 760px) {
+  .profile__photo { inset: 32%; }
+  .orbit__item { transform: rotate(var(--a)) translateX(calc(50cqw - 46px)) rotate(calc(-1 * var(--a))); }
+  .orbit__chip { font-size: .62rem; padding: 5px 8px 5px 5px; max-width: 84px;
+    white-space: normal; text-align: left; line-height: 1.12; }
+  .orbit__chip i { width: 16px; height: 16px; }
+}
+
+/* ---- 19. the contact block at the foot of every post ---------------------- */
+.rcl-reach { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+.rcl-reach__copy .x-lead { margin-top: 14px; }
+.rcl-reach__note { margin-top: 14px; color: var(--muted); font-size: .92rem; }
+.rcl-reach__ways { display: grid; gap: 12px; }
+.rcl-reach__way {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 18px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--card);
+  color: inherit; text-decoration: none;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.rcl-reach__way:hover { transform: translateY(-2px); border-color: var(--violet);
+  box-shadow: 0 16px 36px rgba(18, 16, 48, .12); }
+.rcl-reach__ic { width: 40px; height: 40px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; background: rgba(124, 92, 255, .12); color: var(--violet); }
+.rcl-reach__ic svg { width: 20px; height: 20px; }
+.rcl-reach__way--wa .rcl-reach__ic { background: rgba(37, 211, 102, .14); color: #11A74B; }
+.rcl-reach__way b { display: block; font-weight: 700; }
+.rcl-reach__way small { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+.rcl-reach__go { margin-left: auto; color: var(--muted); flex: none; }
+@media (max-width: 900px) { .rcl-reach { grid-template-columns: 1fr; gap: 26px; } }
+@media (max-width: 420px) {
+  .rcl-reach__way { padding: 13px 14px; gap: 11px; }
+  .rcl-reach__ic { width: 34px; height: 34px; }
+  .rcl-reach__way small { font-size: .78rem; }
+}
+.rcl-reach__way--em .rcl-reach__ic { background: rgba(124, 92, 255, .12); color: var(--violet); }
+.rcl-reach__way--fm .rcl-reach__ic { background: rgba(245, 181, 68, .18); color: #B57A0A; }
+
+/* ---- 20. two things a 320px screen caught -------------------------------- */
+/* The announcement close button was a 26px target. Anything under about 36px
+   is a miss on a phone, and missing it means tapping the bar's link instead. */
+.fc-ann__x { min-width: 38px; min-height: 38px; display: grid; place-items: center;
+  font-size: 1.15rem; line-height: 1; }
+/* The platform letter chip was under 10px, which is below the size a phone
+   renders legibly. */
+.x-plat__ic { font-size: .68rem; width: 26px; height: 26px; }
+@media (max-width: 420px) { .x-plat__ic { width: 24px; height: 24px; font-size: .64rem; } }
+/* The newsletter card's own padding was eating 100px of a 360px screen, so the
+   field ended up 220px wide and a normal work address ran off the end of it. */
+@media (max-width: 720px) {
+  .x-news { padding: 24px 16px !important; }
+  .x-news form { padding: 16px 14px !important; width: 100%; }
+  .x-news__row { width: 100%; }
+  .x-news__row .input { padding-left: 13px; padding-right: 13px; font-size: .95rem; }
+}
+@media (max-width: 400px) {
+  .x-news { padding: 20px 12px !important; }
+  .x-news form { padding: 14px 11px !important; }
+  .x-news__row .input { font-size: .9rem; padding-left: 11px; padding-right: 11px; }
+}
